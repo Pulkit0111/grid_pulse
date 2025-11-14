@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GridPulse - AI-Powered Grid Fault Management</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100">
+    
+    <!-- Header -->
+    <header class="bg-gray-800 border-b border-gray-700 px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bolt text-yellow-400 text-2xl"></i>
+                    <h1 class="text-2xl font-bold text-white">GridPulse</h1>
+                </div>
+                <span class="text-sm text-gray-400">AI-Powered Grid Fault Management</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <div class="text-right">
+                    <div class="text-xs text-gray-400">System Status</div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-sm font-semibold text-green-400">Operational</span>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-xs text-gray-400">Active Tickets</div>
+                    <div id="activeTicketsCount" class="text-lg font-bold text-yellow-400">0</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-xs text-gray-400">Current Time</div>
+                    <div id="currentTime" class="text-sm font-mono"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex h-[calc(100vh-73px)] overflow-hidden">
+        
+        <!-- Left Panel - Map (60%) -->
+        <div class="w-3/5 flex flex-col border-r border-gray-700">
+            <div class="bg-gray-800 px-4 py-2 border-b border-gray-700">
+                <h2 class="text-lg font-semibold flex items-center space-x-2">
+                    <i class="fas fa-map-marked-alt text-blue-400"></i>
+                    <span>Grid Zone Map</span>
+                </h2>
+            </div>
+            <div class="flex-1 relative">
+                <iframe id="mapFrame" src="assets/map.html" class="w-full h-full border-0"></iframe>
+            </div>
+        </div>
+
+        <!-- Right Panel - Controls & Dashboard (40%) -->
+        <div class="w-2/5 flex flex-col overflow-y-auto">
+            
+            <!-- Control Panel -->
+            <div class="bg-gray-800 border-b border-gray-700 p-4">
+                <h2 class="text-lg font-semibold mb-4 flex items-center space-x-2">
+                    <i class="fas fa-exclamation-triangle text-red-400"></i>
+                    <span>Report Fault</span>
+                </h2>
+                
+                <form id="faultReportForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Zone</label>
+                        <select id="zoneSelect" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Zone...</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Fault Type</label>
+                        <select id="faultTypeSelect" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Type...</option>
+                            <option value="Power Outage">Power Outage</option>
+                            <option value="Low Voltage">Low Voltage</option>
+                            <option value="Overload">Overload</option>
+                            <option value="Equipment Failure">Equipment Failure</option>
+                            <option value="Phase Imbalance">Phase Imbalance</option>
+                            <option value="Safety Issue">Safety Issue</option>
+                            <option value="Frequent Tripping">Frequent Tripping</option>
+                            <option value="Power Quality">Power Quality</option>
+                            <option value="Grid Instability">Grid Instability</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Description</label>
+                        <textarea id="faultDescription" rows="3" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Describe the fault or issue..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Severity</label>
+                        <select id="severitySelect" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Submit Ticket</span>
+                    </button>
+                </form>
+                
+                <!-- API Key Input (if not set) -->
+                <div id="apiKeySection" class="mt-4 p-3 bg-yellow-900/30 border border-yellow-700 rounded-lg hidden">
+                    <label class="block text-sm font-medium text-yellow-300 mb-2">OpenAI API Key</label>
+                    <div class="flex space-x-2">
+                        <input type="password" id="apiKeyInput" class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Enter your OpenAI API key">
+                        <button id="saveApiKey" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg transition-colors">Save</button>
+                    </div>
+                    <p class="text-xs text-yellow-400 mt-2">Required for AI-powered diagnostics</p>
+                </div>
+            </div>
+
+            <!-- Statistics Panel -->
+            <div class="bg-gray-800 border-b border-gray-700 p-4">
+                <h2 class="text-lg font-semibold mb-3 flex items-center space-x-2">
+                    <i class="fas fa-chart-line text-green-400"></i>
+                    <span>Statistics</span>
+                </h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-700 rounded-lg p-3">
+                        <div class="text-xs text-gray-400">Total Tickets</div>
+                        <div id="totalTickets" class="text-2xl font-bold text-white">0</div>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-3">
+                        <div class="text-xs text-gray-400">Resolved</div>
+                        <div id="resolvedTickets" class="text-2xl font-bold text-green-400">0</div>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-3">
+                        <div class="text-xs text-gray-400">Avg Resolution</div>
+                        <div id="avgResolution" class="text-2xl font-bold text-blue-400">-- min</div>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-3">
+                        <div class="text-xs text-gray-400">AI Efficiency</div>
+                        <div id="aiEfficiency" class="text-2xl font-bold text-purple-400">40%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Tickets List -->
+            <div class="flex-1 p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold flex items-center space-x-2">
+                        <i class="fas fa-tasks text-orange-400"></i>
+                        <span>Active Tickets</span>
+                    </h2>
+                    <div class="flex space-x-2">
+                        <select id="filterStatus" class="bg-gray-700 border border-gray-600 rounded-lg px-2 py-1 text-sm text-white focus:outline-none">
+                            <option value="all">All Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="ticketsList" class="space-y-3">
+                    <div class="text-center text-gray-500 py-8">
+                        <i class="fas fa-inbox text-4xl mb-2"></i>
+                        <p>No active tickets</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diagnostic Panel Modal -->
+    <div id="diagnosticModal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-800 rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-gray-800 border-b border-gray-700 px-6 py-4 flex items-center justify-between">
+                <h3 class="text-xl font-semibold flex items-center space-x-2">
+                    <i class="fas fa-robot text-blue-400"></i>
+                    <span>AI Diagnostic Analysis</span>
+                </h3>
+                <button id="closeDiagnostic" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="diagnosticContent" class="p-6">
+                <div class="text-center py-8">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
+                    <p class="mt-4 text-gray-400">Analyzing fault...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="grid-data.js"></script>
+    <script src="agent.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
