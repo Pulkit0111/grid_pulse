@@ -40,16 +40,15 @@ def create_map():
     center_lat = 28.6139
     center_lon = 77.2090
     
-    # Create base map
+    # Create base map with natural Google Maps-like style
     m = folium.Map(
         location=[center_lat, center_lon],
         zoom_start=11,
-        tiles='OpenStreetMap'
+        tiles='OpenStreetMap'  # Natural colored map tiles
     )
     
-    # Add alternative tile layers
+    # Add alternative tile layers (but keep OpenStreetMap as default)
     folium.TileLayer('CartoDB positron', name='Light Mode').add_to(m)
-    folium.TileLayer('CartoDB dark_matter', name='Dark Mode').add_to(m)
     
     # Create feature groups for different zone types
     critical_zones = folium.FeatureGroup(name='Critical Zones')
@@ -74,17 +73,21 @@ def create_map():
         </div>
         """
         
+        # Create popup first
+        popup = folium.Popup(popup_html, max_width=300, min_width=200)
+        
         # Create circle marker with zone area (larger radius for easier clicking)
-        folium.CircleMarker(
+        marker = folium.CircleMarker(
             location=[zone['lat'], zone['lon']],
             radius=25,
-            popup=folium.Popup(popup_html, max_width=300),
+            popup=popup,  # Bind popup directly
             tooltip=f"{zone['name']} ({zone['id']}) - Click to report fault",
             color=color,
             fillColor=color,
             fillOpacity=0.7,
             weight=3
-        ).add_to(m)
+        )
+        marker.add_to(m)
         
         # Add to appropriate feature group
         if priority == 'Critical':

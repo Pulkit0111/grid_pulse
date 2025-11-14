@@ -188,7 +188,13 @@ body {
 
 /* Map Frame Styling */
 #mapFrame {
-    background: #111827;
+    background: #ffffff;
+    border: none;
+}
+
+/* Ensure map container shows natural colors */
+.leaflet-container {
+    background: #ffffff !important;
 }
 
 /* Form Input Focus */

@@ -330,14 +330,24 @@ class GridPulseApp {
 
                 <!-- Actions -->
                 <div class="flex space-x-3">
+                    ${ticket.status === CONFIG.TICKET_STATUS.RESOLVED ? `
+                    <div class="flex-1 bg-gray-600 text-gray-400 font-semibold py-2 px-4 rounded-lg text-center cursor-not-allowed">
+                        <i class="fas fa-check-circle mr-2"></i>Resolved
+                    </div>
+                    <div class="flex-1 bg-gray-600 text-gray-400 font-semibold py-2 px-4 rounded-lg text-center cursor-not-allowed">
+                        <i class="fas fa-lock mr-2"></i>Ticket Closed
+                    </div>
+                    ` : `
                     <button onclick="app.markTicketInProgress('${ticket.id}')" 
-                            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
-                        <i class="fas fa-play mr-2"></i>Start Investigation
+                            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors ${ticket.status === CONFIG.TICKET_STATUS.IN_PROGRESS ? 'opacity-75 cursor-not-allowed' : ''}"
+                            ${ticket.status === CONFIG.TICKET_STATUS.IN_PROGRESS ? 'disabled' : ''}>
+                        <i class="fas fa-play mr-2"></i>${ticket.status === CONFIG.TICKET_STATUS.IN_PROGRESS ? 'Investigation Started' : 'Start Investigation'}
                     </button>
                     <button onclick="app.markTicketResolved('${ticket.id}')" 
                             class="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
                         <i class="fas fa-check mr-2"></i>Mark Resolved
                     </button>
+                    `}
                 </div>
             </div>
         `;
@@ -357,13 +367,16 @@ class GridPulseApp {
      */
     markTicketInProgress(ticketId) {
         const ticket = this.tickets.find(t => t.id === ticketId);
-        if (ticket) {
+        if (ticket && ticket.status !== CONFIG.TICKET_STATUS.RESOLVED) {
             ticket.status = CONFIG.TICKET_STATUS.IN_PROGRESS;
             ticket.inProgressTime = new Date().toISOString();
             this.saveData();
             this.updateUI();
-            this.closeDiagnosticModal();
-            this.showNotification('Ticket marked as In Progress', 'success');
+            // Refresh the diagnostic modal to show updated status
+            if (ticket.diagnostic) {
+                this.displayDiagnostic(ticket, ticket.diagnostic);
+            }
+            this.showNotification('Ticket marked as In Progress - Investigation started', 'success');
         }
     }
 
@@ -387,8 +400,11 @@ class GridPulseApp {
             
             this.saveData();
             this.updateUI();
-            this.closeDiagnosticModal();
-            this.showNotification('Ticket marked as Resolved', 'success');
+            // Refresh the diagnostic modal to show resolved status
+            if (ticket.diagnostic) {
+                this.displayDiagnostic(ticket, ticket.diagnostic);
+            }
+            this.showNotification(`Ticket resolved in ${resolutionMinutes} minutes`, 'success');
         }
     }
 
