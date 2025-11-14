@@ -26,8 +26,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# Generated files
-assets/map.html
+# Generated files (map.html is included for immediate use, but can be regenerated)
+# assets/map.html
 
 # Logs
 *.log

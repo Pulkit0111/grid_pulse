@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_aaba537fd6f4e80b9d61ddc4c0e1c71e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; right: 50px; width: 200px; height: 150px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:14px; padding: 10px; border-radius: 5px; box-shadow: 0 0 15px rgba(0,0,0,0.2);">
+    <h4 style="margin-top: 0;">Zone Priority</h4>
+    <p><span style="color: red;">●</span> Critical</p>
+    <p><span style="color: orange;">●</span> High</p>
+    <p><span style="color: yellow;">●</span> Medium</p>
+    <p><span style="color: green;">●</span> Low</p>
+    </div>
+    
+    
+    <script>
+    // Function to communicate with parent window
+    function reportFault(zoneId) {
+        if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+                type: 'ZONE_CLICK',
+                zoneId: zoneId
+            }, '*');
+        }
+    }
+    
+    // Listen for status updates from parent
+    window.addEventListener('message', function(event) {
+        if (event.data.type === 'UPDATE_ZONE_STATUS') {
+            updateZoneStatus(event.data.zoneId, event.data.status);
+        }
+    });
+    
+    function updateZoneStatus(zoneId, status) {
+        // Update marker color based on status
+        // This would require storing marker references
+        console.log('Updating zone', zoneId, 'to status', status);
+    }
+    </script>
+    
+    
+            <div class="folium-map" id="map_aaba537fd6f4e80b9d61ddc4c0e1c71e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_aaba537fd6f4e80b9d61ddc4c0e1c71e = L.map(
+                "map_aaba537fd6f4e80b9d61ddc4c0e1c71e",
+                {
+                    center: [28.6139, 77.209],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_176f6386a90bba9b6a748e9b69998a01 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_176f6386a90bba9b6a748e9b69998a01.addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+            var tile_layer_a6efcd6b2ebe4a63d22638593bb5c39b = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a6efcd6b2ebe4a63d22638593bb5c39b.addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+            var tile_layer_73d27791f7d1b359b28d0492470d3888 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_73d27791f7d1b359b28d0492470d3888.addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+            var circle_marker_9f98cb1bff8da3b1516757364b638cf6 = L.circleMarker(
+                [28.6139, 77.209],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_66ed2c89c65794d2878bee5c0ed54823 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_31ffb90feed9c8aaabdc0ca5b256cdf5 = $(`<div id="html_31ffb90feed9c8aaabdc0ca5b256cdf5" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Central Business District</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_01</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: red;">Critical</span></p>             <button onclick="reportFault('ZONE_01')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_66ed2c89c65794d2878bee5c0ed54823.setContent(html_31ffb90feed9c8aaabdc0ca5b256cdf5);
+            
+        
+
+        circle_marker_9f98cb1bff8da3b1516757364b638cf6.bindPopup(popup_66ed2c89c65794d2878bee5c0ed54823)
+        ;
+
+        
+    
+    
+            circle_marker_9f98cb1bff8da3b1516757364b638cf6.bindTooltip(
+                `<div>
+                     Central Business District (ZONE_01)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fed3bc80dd5c948f8776ef93f5e5efb2 = L.circleMarker(
+                [28.65, 77.19],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_7e2e0bd2f90d3697ec95045460223eb9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bb7db0ef184e13496bc44605bda9e899 = $(`<div id="html_bb7db0ef184e13496bc44605bda9e899" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Residential Sector North</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_02</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: orange;">High</span></p>             <button onclick="reportFault('ZONE_02')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_7e2e0bd2f90d3697ec95045460223eb9.setContent(html_bb7db0ef184e13496bc44605bda9e899);
+            
+        
+
+        circle_marker_fed3bc80dd5c948f8776ef93f5e5efb2.bindPopup(popup_7e2e0bd2f90d3697ec95045460223eb9)
+        ;
+
+        
+    
+    
+            circle_marker_fed3bc80dd5c948f8776ef93f5e5efb2.bindTooltip(
+                `<div>
+                     Residential Sector North (ZONE_02)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_140089bcfec8ff5d7194b5878b210620 = L.circleMarker(
+                [28.62, 77.25],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_06cdb493c157ab036d6cb304c6581289 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c6a01f4a003ca2db9b6ecec564db2e82 = $(`<div id="html_c6a01f4a003ca2db9b6ecec564db2e82" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Industrial Complex East</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_03</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: red;">Critical</span></p>             <button onclick="reportFault('ZONE_03')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_06cdb493c157ab036d6cb304c6581289.setContent(html_c6a01f4a003ca2db9b6ecec564db2e82);
+            
+        
+
+        circle_marker_140089bcfec8ff5d7194b5878b210620.bindPopup(popup_06cdb493c157ab036d6cb304c6581289)
+        ;
+
+        
+    
+    
+            circle_marker_140089bcfec8ff5d7194b5878b210620.bindTooltip(
+                `<div>
+                     Industrial Complex East (ZONE_03)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_515403485e99b1638df3590aaa668d09 = L.circleMarker(
+                [28.58, 77.21],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_7e21788342850c94e1e70cd0fc204e70 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_45c82a3d5c1b334851b38c23a2e03842 = $(`<div id="html_45c82a3d5c1b334851b38c23a2e03842" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Residential Sector South</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_04</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: orange;">High</span></p>             <button onclick="reportFault('ZONE_04')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_7e21788342850c94e1e70cd0fc204e70.setContent(html_45c82a3d5c1b334851b38c23a2e03842);
+            
+        
+
+        circle_marker_515403485e99b1638df3590aaa668d09.bindPopup(popup_7e21788342850c94e1e70cd0fc204e70)
+        ;
+
+        
+    
+    
+            circle_marker_515403485e99b1638df3590aaa668d09.bindTooltip(
+                `<div>
+                     Residential Sector South (ZONE_04)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84136e703749f0e89a4b2464d74b8d9a = L.circleMarker(
+                [28.61, 77.17],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_7652e51b9676a7e7cbf2508d9fedfb69 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_15459d0cc96d3abf30b3e4d2f465274a = $(`<div id="html_15459d0cc96d3abf30b3e4d2f465274a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Commercial Hub West</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_05</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: orange;">High</span></p>             <button onclick="reportFault('ZONE_05')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_7652e51b9676a7e7cbf2508d9fedfb69.setContent(html_15459d0cc96d3abf30b3e4d2f465274a);
+            
+        
+
+        circle_marker_84136e703749f0e89a4b2464d74b8d9a.bindPopup(popup_7652e51b9676a7e7cbf2508d9fedfb69)
+        ;
+
+        
+    
+    
+            circle_marker_84136e703749f0e89a4b2464d74b8d9a.bindTooltip(
+                `<div>
+                     Commercial Hub West (ZONE_05)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_baf12431665bad561de608af9aa5f766 = L.circleMarker(
+                [28.64, 77.22],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_200044c7e6132250c5b23067f2421bd6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2cab0a2d845f8cdcf1af2cc677b8a872 = $(`<div id="html_2cab0a2d845f8cdcf1af2cc677b8a872" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Mixed Residential-Commercial</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_06</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: yellow;">Medium</span></p>             <button onclick="reportFault('ZONE_06')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_200044c7e6132250c5b23067f2421bd6.setContent(html_2cab0a2d845f8cdcf1af2cc677b8a872);
+            
+        
+
+        circle_marker_baf12431665bad561de608af9aa5f766.bindPopup(popup_200044c7e6132250c5b23067f2421bd6)
+        ;
+
+        
+    
+    
+            circle_marker_baf12431665bad561de608af9aa5f766.bindTooltip(
+                `<div>
+                     Mixed Residential-Commercial (ZONE_06)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c904453f220b8f85d75633a39a4b9832 = L.circleMarker(
+                [28.6, 77.23],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_472979feec591ab31877f8c2aa450873 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4419e25bd053e25a0393c4ec6f574fc0 = $(`<div id="html_4419e25bd053e25a0393c4ec6f574fc0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Tech Park Area</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_07</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: orange;">High</span></p>             <button onclick="reportFault('ZONE_07')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_472979feec591ab31877f8c2aa450873.setContent(html_4419e25bd053e25a0393c4ec6f574fc0);
+            
+        
+
+        circle_marker_c904453f220b8f85d75633a39a4b9832.bindPopup(popup_472979feec591ab31877f8c2aa450873)
+        ;
+
+        
+    
+    
+            circle_marker_c904453f220b8f85d75633a39a4b9832.bindTooltip(
+                `<div>
+                     Tech Park Area (ZONE_07)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b867fd664439df2cfdb68b0e48adc7e = L.circleMarker(
+                [28.67, 77.2],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_4b825a4844775e585abf5b48ee64b5a5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7535ed044c3e283850817984da2eab2d = $(`<div id="html_7535ed044c3e283850817984da2eab2d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Suburban Residential</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_08</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: yellow;">Medium</span></p>             <button onclick="reportFault('ZONE_08')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_4b825a4844775e585abf5b48ee64b5a5.setContent(html_7535ed044c3e283850817984da2eab2d);
+            
+        
+
+        circle_marker_6b867fd664439df2cfdb68b0e48adc7e.bindPopup(popup_4b825a4844775e585abf5b48ee64b5a5)
+        ;
+
+        
+    
+    
+            circle_marker_6b867fd664439df2cfdb68b0e48adc7e.bindTooltip(
+                `<div>
+                     Suburban Residential (ZONE_08)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5ab0985b6a9d5e20948510224c2db7de = L.circleMarker(
+                [28.59, 77.19],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_efb5bf5d75b8a8ff249664ab719d8382 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_40634d464837b88f4c92f81a181c8b79 = $(`<div id="html_40634d464837b88f4c92f81a181c8b79" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Hospital & Medical District</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_09</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: red;">Critical</span></p>             <button onclick="reportFault('ZONE_09')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_efb5bf5d75b8a8ff249664ab719d8382.setContent(html_40634d464837b88f4c92f81a181c8b79);
+            
+        
+
+        circle_marker_5ab0985b6a9d5e20948510224c2db7de.bindPopup(popup_efb5bf5d75b8a8ff249664ab719d8382)
+        ;
+
+        
+    
+    
+            circle_marker_5ab0985b6a9d5e20948510224c2db7de.bindTooltip(
+                `<div>
+                     Hospital & Medical District (ZONE_09)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db6da0d130c7e70c24a941e8853c77dc = L.circleMarker(
+                [28.63, 77.24],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_d8c76d478e51213e91fcd777a1fee564 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b7889721779eb03572a7cf7eab1381fe = $(`<div id="html_b7889721779eb03572a7cf7eab1381fe" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Educational Campus</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_10</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: orange;">High</span></p>             <button onclick="reportFault('ZONE_10')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_d8c76d478e51213e91fcd777a1fee564.setContent(html_b7889721779eb03572a7cf7eab1381fe);
+            
+        
+
+        circle_marker_db6da0d130c7e70c24a941e8853c77dc.bindPopup(popup_d8c76d478e51213e91fcd777a1fee564)
+        ;
+
+        
+    
+    
+            circle_marker_db6da0d130c7e70c24a941e8853c77dc.bindTooltip(
+                `<div>
+                     Educational Campus (ZONE_10)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0b927bea40f2656391efa79e7103e8f = L.circleMarker(
+                [28.57, 77.23],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_161bbfce80b43aace429acaf09d08c5f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3ea22264b335508a5b8e3ab805d6176e = $(`<div id="html_3ea22264b335508a5b8e3ab805d6176e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">Warehouse District</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_11</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: yellow;">Medium</span></p>             <button onclick="reportFault('ZONE_11')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_161bbfce80b43aace429acaf09d08c5f.setContent(html_3ea22264b335508a5b8e3ab805d6176e);
+            
+        
+
+        circle_marker_a0b927bea40f2656391efa79e7103e8f.bindPopup(popup_161bbfce80b43aace429acaf09d08c5f)
+        ;
+
+        
+    
+    
+            circle_marker_a0b927bea40f2656391efa79e7103e8f.bindTooltip(
+                `<div>
+                     Warehouse District (ZONE_11)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_48338b72fc1bf47322fe37f77e4a43f9 = L.circleMarker(
+                [28.66, 77.18],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 2}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+        var popup_30d87591a4673562fff34708a45948a6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_816ce36b4c980f7f6c6b8e115b6e3cc3 = $(`<div id="html_816ce36b4c980f7f6c6b8e115b6e3cc3" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; min-width: 200px;">             <h4 style="margin: 0 0 10px 0; color: #1f2937;">High-Density Residential</h4>             <p style="margin: 5px 0;"><strong>Zone ID:</strong> ZONE_12</p>             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: orange;">High</span></p>             <button onclick="reportFault('ZONE_12')"                      style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">                 Report Fault             </button>         </div>         </div>`)[0];
+                popup_30d87591a4673562fff34708a45948a6.setContent(html_816ce36b4c980f7f6c6b8e115b6e3cc3);
+            
+        
+
+        circle_marker_48338b72fc1bf47322fe37f77e4a43f9.bindPopup(popup_30d87591a4673562fff34708a45948a6)
+        ;
+
+        
+    
+    
+            circle_marker_48338b72fc1bf47322fe37f77e4a43f9.bindTooltip(
+                `<div>
+                     High-Density Residential (ZONE_12)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_608bf8afaa5b62ed88c4171008bf9551 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_34e1f7cacf2ea7ec8754851790bce491 = L.circleMarker(
+                [28.6139, 77.209],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_608bf8afaa5b62ed88c4171008bf9551);
+        
+    
+            var circle_marker_e663c0599085bc003316ee1ecfc9e91f = L.circleMarker(
+                [28.62, 77.25],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_608bf8afaa5b62ed88c4171008bf9551);
+        
+    
+            var circle_marker_a13ca361db38873926a1f0766b555f1a = L.circleMarker(
+                [28.59, 77.19],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_608bf8afaa5b62ed88c4171008bf9551);
+        
+    
+            feature_group_608bf8afaa5b62ed88c4171008bf9551.addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+            var feature_group_7e2121a4387e6dacce751d500b7aa267 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_3f5a7d3bfbe8762e842e04689cd09584 = L.circleMarker(
+                [28.65, 77.19],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7e2121a4387e6dacce751d500b7aa267);
+        
+    
+            var circle_marker_c5f30079774e920db71ff545d94633cf = L.circleMarker(
+                [28.58, 77.21],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7e2121a4387e6dacce751d500b7aa267);
+        
+    
+            var circle_marker_8b262d2e7287e9b2d51a860a39bb3b17 = L.circleMarker(
+                [28.61, 77.17],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7e2121a4387e6dacce751d500b7aa267);
+        
+    
+            var circle_marker_353691e768e6617f22435996b1d94e24 = L.circleMarker(
+                [28.6, 77.23],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7e2121a4387e6dacce751d500b7aa267);
+        
+    
+            var circle_marker_80173942df7359094f0c636fae28278b = L.circleMarker(
+                [28.63, 77.24],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7e2121a4387e6dacce751d500b7aa267);
+        
+    
+            var circle_marker_833a3b8b1f445213396d2f5b727706fc = L.circleMarker(
+                [28.66, 77.18],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7e2121a4387e6dacce751d500b7aa267);
+        
+    
+            feature_group_7e2121a4387e6dacce751d500b7aa267.addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+            var feature_group_f483ad7920ef7efe68d80ed799a178f3 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_365ba70c7d9c3c4f0bb70bf04793322e = L.circleMarker(
+                [28.64, 77.22],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f483ad7920ef7efe68d80ed799a178f3);
+        
+    
+            var circle_marker_7a0f7f7ba3b78c106ff1a54c008a7751 = L.circleMarker(
+                [28.67, 77.2],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f483ad7920ef7efe68d80ed799a178f3);
+        
+    
+            var circle_marker_fb5557aad142b62d3e92e0d429912647 = L.circleMarker(
+                [28.57, 77.23],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f483ad7920ef7efe68d80ed799a178f3);
+        
+    
+            feature_group_f483ad7920ef7efe68d80ed799a178f3.addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+        
+    
+            var layer_control_ed28990813d4d5b8a9dfc48976ec9e29_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_176f6386a90bba9b6a748e9b69998a01,
+                    "Light Mode" : tile_layer_a6efcd6b2ebe4a63d22638593bb5c39b,
+                    "Dark Mode" : tile_layer_73d27791f7d1b359b28d0492470d3888,
+                },
+                overlays :  {
+                    "Critical Zones" : feature_group_608bf8afaa5b62ed88c4171008bf9551,
+                    "High Priority Zones" : feature_group_7e2121a4387e6dacce751d500b7aa267,
+                    "Medium Priority Zones" : feature_group_f483ad7920ef7efe68d80ed799a178f3,
+                },
+            };
+            let layer_control_ed28990813d4d5b8a9dfc48976ec9e29 = L.control.layers(
+                layer_control_ed28990813d4d5b8a9dfc48976ec9e29_layers.base_layers,
+                layer_control_ed28990813d4d5b8a9dfc48976ec9e29_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_aaba537fd6f4e80b9d61ddc4c0e1c71e);
+
+        
+</script>
+</html>

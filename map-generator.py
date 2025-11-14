@@ -67,7 +67,7 @@ def create_map():
             <h4 style="margin: 0 0 10px 0; color: #1f2937;">{zone['name']}</h4>
             <p style="margin: 5px 0;"><strong>Zone ID:</strong> {zone['id']}</p>
             <p style="margin: 5px 0;"><strong>Priority:</strong> <span style="color: {color};">{priority}</span></p>
-            <button onclick="window.parent.reportFault('{zone['id']}')" 
+            <button onclick="reportFault('{zone['id']}')" 
                     style="margin-top: 10px; padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">
                 Report Fault
             </button>
