@@ -235,6 +235,39 @@ class GridPulseApp {
                     </div>
                 </div>
 
+                <!-- Grid Data Analyzed -->
+                ${zone ? `
+                <div class="diagnostic-section">
+                    <h4><i class="fas fa-network-wired"></i> Grid Data Analyzed</h4>
+                    <div class="bg-gray-700 rounded-lg p-4 space-y-2">
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div>
+                                <span class="text-gray-400">Substations:</span>
+                                <span class="text-white ml-2">${zone.substations.join(', ')}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400">Transformers:</span>
+                                <span class="text-white ml-2">${zone.transformers.join(', ')}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400">Feeders:</span>
+                                <span class="text-white ml-2">${zone.feeders.join(', ')}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400">Avg Load:</span>
+                                <span class="text-yellow-400 ml-2 font-semibold">${zone.avgLoad}</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-gray-600">
+                            <p class="text-xs text-gray-400 italic">
+                                <i class="fas fa-info-circle mr-1"></i>
+                                AI analyzed this grid topology to identify probable causes and recommend actions
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                ` : ''}
+
                 <!-- Classification -->
                 <div class="diagnostic-section">
                     <h4><i class="fas fa-tag"></i> Classification</h4>
@@ -452,9 +485,11 @@ class GridPulseApp {
         const ticket = this.tickets.find(t => t.id === ticketId);
         if (ticket) {
             if (ticket.diagnostic) {
-                this.displayDiagnostic(ticket, ticket.diagnostic);
+                // Already has diagnostic - just display it without re-analyzing
                 this.showDiagnosticModal(ticket);
+                this.displayDiagnostic(ticket, ticket.diagnostic);
             } else {
+                // No diagnostic yet - get AI analysis
                 this.getDiagnostic(ticket);
             }
         }

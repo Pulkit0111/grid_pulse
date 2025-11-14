@@ -74,16 +74,16 @@ def create_map():
         </div>
         """
         
-        # Create circle marker with zone area
+        # Create circle marker with zone area (larger radius for easier clicking)
         folium.CircleMarker(
             location=[zone['lat'], zone['lon']],
-            radius=15,
+            radius=25,
             popup=folium.Popup(popup_html, max_width=300),
-            tooltip=f"{zone['name']} ({zone['id']})",
+            tooltip=f"{zone['name']} ({zone['id']}) - Click to report fault",
             color=color,
             fillColor=color,
-            fillOpacity=0.6,
-            weight=2
+            fillOpacity=0.7,
+            weight=3
         ).add_to(m)
         
         # Add to appropriate feature group
@@ -91,30 +91,33 @@ def create_map():
             critical_zones.add_child(
                 folium.CircleMarker(
                     location=[zone['lat'], zone['lon']],
-                    radius=15,
+                    radius=25,
                     color=color,
                     fillColor=color,
-                    fillOpacity=0.6
+                    fillOpacity=0.7,
+                    weight=3
                 )
             )
         elif priority == 'High':
             high_zones.add_child(
                 folium.CircleMarker(
                     location=[zone['lat'], zone['lon']],
-                    radius=15,
+                    radius=25,
                     color=color,
                     fillColor=color,
-                    fillOpacity=0.6
+                    fillOpacity=0.7,
+                    weight=3
                 )
             )
         else:
             medium_zones.add_child(
                 folium.CircleMarker(
                     location=[zone['lat'], zone['lon']],
-                    radius=15,
+                    radius=25,
                     color=color,
                     fillColor=color,
-                    fillOpacity=0.6
+                    fillOpacity=0.7,
+                    weight=3
                 )
             )
     
